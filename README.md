@@ -1,5 +1,7 @@
 # BelhavenBlade
 
+<img width="50%" height="50%" alt="BelhavenBlade Wolf Emblem" src="https://github.com/user-attachments/assets/683204e7-5994-48ce-a68f-b14f66b10477" />
+
 **A local-first, scope-enforcing C++20 MCP server for authorized security work.**
 
 BelhavenBlade gives an MCP client eight compact meta-tools instead of a huge list of security-tool schemas. The client discovers a capability, loads one typed schema, runs it inside an explicit scope, and receives a short summary. Original stdout and stderr stay in a local, content-addressed evidence store.
