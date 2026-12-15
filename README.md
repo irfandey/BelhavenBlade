@@ -1,4 +1,4 @@
-# <p style="text-align: center;"> ⚔️ BelhavenBlade ⚔️ </p>
+<h1 align="center"> ⚔️ Belhaven Blade ⚔️ </h1>
 
 <p align="center">
 <img width="50%" height="50%" alt="BelhavenBlade Wolf Emblem" src="https://github.com/user-attachments/assets/683204e7-5994-48ce-a68f-b14f66b10477" />
