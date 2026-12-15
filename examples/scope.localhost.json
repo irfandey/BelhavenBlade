@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "engagement": "localhost-example",
+  "authorization": {
+    "confirmed": true,
+    "reference": "Local loopback example only"
+  },
+  "allow": ["localhost", "127.0.0.1/32", "::1/128"],
+  "deny": [],
+  "limits": {"timeout_seconds": 60, "max_concurrency": 2, "max_output_bytes": 1048576},
+  "approval": {"risks": ["high", "medium"]}
+}

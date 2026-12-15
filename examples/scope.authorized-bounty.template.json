@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "engagement": "replace-with-the-exact-program-and-engagement",
+  "authorization": {
+    "confirmed": false,
+    "reference": "Replace with the program policy URL, version/date, and your written authorization record."
+  },
+  "allow": ["bounty.example"],
+  "deny": [],
+  "limits": {"timeout_seconds": 60, "max_concurrency": 1, "max_output_bytes": 1048576},
+  "approval": {"risks": ["high", "medium"]}
+}

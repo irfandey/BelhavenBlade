@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {"adapter": "core.scope_check", "target": "127.0.0.1"},
+    {"adapter": "network.nmap_ping", "target": "127.0.0.1"},
+    {
+      "adapter": "web.curl_headers",
+      "target": "http://127.0.0.1:3000",
+      "preview_lines": 4,
+      "preview_chars": 1200
+    }
+  ],
+  "stop_on_error": true
+}

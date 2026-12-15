@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "web.nuclei",
+  "version": "1.0.0",
+  "summary": "Run Nuclei templates against one authorized URL; findings remain unverified until reviewed.",
+  "category": "web",
+  "risk": "high",
+  "tags": ["nuclei", "templates", "web", "vulnerability"],
+  "executable": "nuclei",
+  "platforms": ["linux", "windows"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["-silent", "-jsonl", "-disable-update-check", "-timeout", "10", "-retries", "1"],
+  "target": {"required": true, "kind": "url", "flag": "-u"},
+  "parameters": [],
+  "parser": "jsonl",
+  "cache_ttl_seconds": 0,
+  "timeout_seconds": 300,
+  "output_limit_bytes": 4194304
+}

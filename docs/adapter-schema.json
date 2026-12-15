@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/irfandey/BelhavenBlade/blob/main/docs/adapter-schema.json",
+  "title": "BelhavenBlade adapter manifest",
+  "type": "object",
+  "required": ["schema_version", "id", "version", "summary", "category", "risk", "platforms", "runtimes", "target", "parser"],
+  "anyOf": [
+    {"required": ["command"]},
+    {"required": ["builtin"], "properties": {"builtin": {"const": true}}}
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+([._-][a-z0-9]+)*$", "maxLength": 100},
+    "version": {"type": "string", "minLength": 1},
+    "summary": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "risk": {"enum": ["low", "medium", "high"]},
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "builtin": {"type": "boolean"},
+    "executable": {"type": "string", "pattern": "^[^/\\\\]+$"},
+    "platforms": {"type": "array", "minItems": 1, "items": {"enum": ["all", "linux", "windows"]}, "uniqueItems": true},
+    "runtimes": {"type": "array", "minItems": 1, "items": {"enum": ["native", "wsl", "container"]}, "uniqueItems": true},
+    "container_capabilities": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}, "uniqueItems": true},
+    "command": {"type": "array", "items": {"type": "string"}},
+    "target": {
+      "type": "object",
+      "required": ["required", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "required": {"type": "boolean"},
+        "kind": {"enum": ["host", "url"]},
+        "flag": {"type": "string"}
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40},
+          "type": {"enum": ["string", "integer", "boolean"]},
+          "description": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "default": true,
+          "enum": {"type": "array", "minItems": 1, "uniqueItems": true},
+          "pattern": {"type": "string"},
+          "minimum": {"type": "integer"},
+          "maximum": {"type": "integer"},
+          "flag": {"type": "string"},
+          "flag_false": {"type": "string"},
+          "joined": {"type": "boolean"},
+          "value_suffix": {"type": "string"},
+          "position": {"enum": ["before_target", "after_target"]}
+        }
+      }
+    },
+    "parser": {"enum": ["lines", "nmap", "headers", "jsonl"]},
+    "cache_ttl_seconds": {"type": "integer", "minimum": 0, "maximum": 86400},
+    "timeout_seconds": {"type": "integer", "minimum": 1, "maximum": 900},
+    "output_limit_bytes": {"type": "integer", "minimum": 1024, "maximum": 67108864}
+  }
+}

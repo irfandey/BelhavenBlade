@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "web.curl_headers",
+  "version": "1.0.0",
+  "summary": "Retrieve HTTP response headers from an authorized HTTP or HTTPS URL.",
+  "category": "web",
+  "risk": "low",
+  "tags": ["curl", "http", "headers", "tls", "web"],
+  "executable": "curl",
+  "platforms": ["linux", "windows"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["--silent", "--show-error", "--head", "--location", "--max-redirs", "3", "--connect-timeout", "10", "--max-time", "30", "--proto", "=http,https"],
+  "target": {"required": true, "kind": "url"},
+  "parameters": [],
+  "parser": "headers",
+  "cache_ttl_seconds": 30,
+  "timeout_seconds": 40,
+  "output_limit_bytes": 524288
+}

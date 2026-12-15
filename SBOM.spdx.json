@@ -1,0 +1,51 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "BelhavenBlade-0.1.0-source",
+  "documentNamespace": "https://github.com/irfandey/BelhavenBlade/spdx/0.1.0",
+  "creationInfo": {
+    "created": "2026-12-15T00:00:00Z",
+    "creators": ["Organization: BelhavenBlade contributors"]
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-BelhavenBlade",
+      "name": "BelhavenBlade",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "git+https://github.com/irfandey/BelhavenBlade.git@v0.1.0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2026 BelhavenBlade contributors",
+      "description": "Local-first scoped security MCP server"
+    },
+    {
+      "SPDXID": "SPDXRef-NlohmannJson",
+      "name": "nlohmann-json",
+      "versionInfo": "3.12.0",
+      "downloadLocation": "https://github.com/nlohmann/json/releases/tag/v3.12.0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2013-2025 Niels Lohmann",
+      "description": "Vendored single-header JSON library"
+    },
+    {
+      "SPDXID": "SPDXRef-CppHttplib",
+      "name": "cpp-httplib",
+      "versionInfo": "0.26.0",
+      "downloadLocation": "https://github.com/yhirose/cpp-httplib/releases/tag/v0.26.0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2017 yhirose",
+      "description": "Vendored single-header HTTP library"
+    }
+  ],
+  "relationships": [
+    {"spdxElementId": "SPDXRef-DOCUMENT", "relatedSpdxElement": "SPDXRef-BelhavenBlade", "relationshipType": "DESCRIBES"},
+    {"spdxElementId": "SPDXRef-BelhavenBlade", "relatedSpdxElement": "SPDXRef-NlohmannJson", "relationshipType": "CONTAINS"},
+    {"spdxElementId": "SPDXRef-BelhavenBlade", "relatedSpdxElement": "SPDXRef-CppHttplib", "relationshipType": "CONTAINS"}
+  ]
+}

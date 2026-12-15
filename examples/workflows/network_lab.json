@@ -1,0 +1,14 @@
+{
+  "steps": [
+    {"adapter": "core.scope_check", "target": "192.168.56.10"},
+    {"adapter": "network.nmap_ping", "target": "192.168.56.10"},
+    {
+      "adapter": "network.nmap_services",
+      "target": "192.168.56.10",
+      "parameters": {"ports": "22,80,443"},
+      "preview_lines": 8,
+      "preview_chars": 2000
+    }
+  ],
+  "stop_on_error": true
+}

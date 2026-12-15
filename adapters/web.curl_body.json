@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "web.curl_body",
+  "version": "1.0.0",
+  "summary": "Retrieve a bounded HTTP response body from an authorized URL for manual review.",
+  "category": "web",
+  "risk": "low",
+  "tags": ["curl", "http", "body", "web", "content"],
+  "executable": "curl",
+  "platforms": ["linux", "windows"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["--silent", "--show-error", "--location", "--max-redirs", "3", "--connect-timeout", "10", "--max-time", "30", "--max-filesize", "1048576", "--proto", "=http,https"],
+  "target": {"required": true, "kind": "url"},
+  "parameters": [],
+  "parser": "lines",
+  "cache_ttl_seconds": 0,
+  "timeout_seconds": 40,
+  "output_limit_bytes": 1048576
+}

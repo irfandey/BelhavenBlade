@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {"adapter": "core.scope_check", "target": "bounty.example"},
+    {
+      "adapter": "web.curl_headers",
+      "target": "https://bounty.example",
+      "preview_lines": 4,
+      "preview_chars": 1200
+    }
+  ],
+  "stop_on_error": true
+}

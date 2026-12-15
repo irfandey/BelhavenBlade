@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "web.nikto",
+  "version": "1.0.0",
+  "summary": "Run Nikto checks against one authorized web host; requires approval by default.",
+  "category": "web",
+  "risk": "high",
+  "tags": ["nikto", "vulnerability", "web", "scanner"],
+  "executable": "nikto",
+  "platforms": ["linux"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["-nointeractive", "-maxtime", "300", "-host"],
+  "target": {"required": true, "kind": "host"},
+  "parameters": [],
+  "parser": "lines",
+  "cache_ttl_seconds": 0,
+  "timeout_seconds": 360,
+  "output_limit_bytes": 4194304
+}

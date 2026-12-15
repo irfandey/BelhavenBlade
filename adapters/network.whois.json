@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "network.whois",
+  "version": "1.0.0",
+  "summary": "Query public registration data for one authorized domain or IP address.",
+  "category": "network",
+  "risk": "low",
+  "tags": ["whois", "registration", "recon", "ownership"],
+  "executable": "whois",
+  "platforms": ["linux"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["--"],
+  "target": {"required": true, "kind": "host"},
+  "parameters": [],
+  "parser": "lines",
+  "cache_ttl_seconds": 300,
+  "timeout_seconds": 30,
+  "output_limit_bytes": 1048576
+}

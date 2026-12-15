@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "engagement": "replace-with-your-isolated-lab-name",
+  "authorization": {
+    "confirmed": false,
+    "reference": "Replace with your own lab record and set confirmed to true only after verification."
+  },
+  "allow": ["192.168.56.0/24"],
+  "deny": ["192.168.56.1"],
+  "limits": {"timeout_seconds": 120, "max_concurrency": 1, "max_output_bytes": 2097152},
+  "approval": {"risks": ["high"]}
+}

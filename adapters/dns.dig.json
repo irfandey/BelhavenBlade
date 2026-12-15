@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "dns.dig",
+  "version": "1.0.0",
+  "summary": "Resolve one authorized DNS name using a fixed record-type allowlist.",
+  "category": "dns",
+  "risk": "low",
+  "tags": ["dns", "dig", "resolve", "records"],
+  "executable": "dig",
+  "platforms": ["linux"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["+time=5", "+tries=1", "+short"],
+  "target": {"required": true, "kind": "host"},
+  "parameters": [
+    {
+      "name": "record",
+      "type": "string",
+      "description": "DNS record type.",
+      "enum": ["A", "AAAA", "MX", "TXT", "NS", "CNAME"],
+      "default": "A",
+      "position": "after_target"
+    }
+  ],
+  "parser": "lines",
+  "cache_ttl_seconds": 60,
+  "timeout_seconds": 15,
+  "output_limit_bytes": 262144
+}

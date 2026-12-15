@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "network.nmap_services",
+  "version": "1.0.0",
+  "summary": "Identify open TCP services on one authorized host with Nmap's light version detection.",
+  "category": "network",
+  "risk": "medium",
+  "tags": ["nmap", "ports", "services", "enumeration"],
+  "executable": "nmap",
+  "platforms": ["linux", "windows"],
+  "runtimes": ["native", "wsl", "container"],
+  "command": ["-n", "-sV", "--version-light", "--open", "-T3", "--host-timeout", "90s"],
+  "target": {"required": true, "kind": "host"},
+  "parameters": [
+    {
+      "name": "ports",
+      "type": "string",
+      "description": "Optional comma-separated ports or ranges, for example 80,443 or 1-1024.",
+      "flag": "-p",
+      "pattern": "[0-9,-]+"
+    }
+  ],
+  "parser": "nmap",
+  "cache_ttl_seconds": 0,
+  "timeout_seconds": 120,
+  "output_limit_bytes": 2097152
+}

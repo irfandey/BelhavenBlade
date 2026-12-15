@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "network.nmap_ping",
+  "version": "1.0.0",
+  "summary": "Perform an Nmap host-discovery probe against one authorized host.",
+  "category": "network",
+  "risk": "low",
+  "tags": ["nmap", "recon", "host discovery", "ping"],
+  "executable": "nmap",
+  "platforms": ["linux", "windows"],
+  "runtimes": ["native", "wsl", "container"],
+  "container_capabilities": ["NET_RAW"],
+  "command": ["-sn", "-n", "--reason", "--host-timeout", "30s"],
+  "target": {"required": true, "kind": "host"},
+  "parameters": [],
+  "parser": "lines",
+  "cache_ttl_seconds": 60,
+  "timeout_seconds": 45,
+  "output_limit_bytes": 524288
+}
